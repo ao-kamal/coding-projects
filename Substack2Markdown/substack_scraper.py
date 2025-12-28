@@ -406,13 +406,18 @@ class PremiumSubstackScraper(BaseSubstackScraper):
 
         # Use Chrome instead of Edge
         options = ChromeOptions()
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
         if headless:
             options.add_argument("--headless=new")
-            options.add_argument("--no-sandbox")
-            options.add_argument("--disable-dev-shm-usage")
             options.add_argument("--disable-gpu")
         if user_agent:
             options.add_argument(f"user-agent={user_agent}")
+
+        # Disable proxy
+        options.add_argument("--no-proxy-server")
+        options.add_argument("--proxy-server='direct://'")
+        options.add_argument("--proxy-bypass-list=*")
 
         self.driver = None
 
